@@ -1,0 +1,41 @@
+name: Daily Prompt Log Update
+
+on:
+  schedule:
+    # Runs daily at 03:30 UTC (9:00 AM IST)
+    - cron: "30 3 * * *"
+  workflow_dispatch: # Lets you test manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-log:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Update timestamp file
+        env:
+          TZ: Asia/Kolkata
+        run: |
+          CURRENT_DATE=$(date "+%Y-%m-%d %H:%M:%S IST")
+          printf "# IMPROVE PROMPT - Daily Log\n\nLast updated: %s\n" "$CURRENT_DATE" > LAST_UPDATED.md
+
+      - name: Commit and push change
+        env:
+          TZ: Asia/Kolkata
+        run: |
+          git config user.name "https://github.com/Coderzer69"
+          git config user.email "YOUR_VERIFIED_GITHUB_EMAIL"
+          git add LAST_UPDATED.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update timestamp ($(date '+%Y-%m-%d'))"
+          git push
