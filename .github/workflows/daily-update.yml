@@ -30,8 +30,8 @@ jobs:
         env:
           TZ: Asia/Kolkata
         run: |
-          git config user.name "https://github.com/Coderzer69"
-          git config user.email "YOUR_VERIFIED_GITHUB_EMAIL"
+          git config user.name "Coderzer69"
+          git config user.email "urvishbhardwaj7@gmail.com"
           git add LAST_UPDATED.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
